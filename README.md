@@ -7,7 +7,7 @@ Servicio Backend for Frontend desarrollado con NestJS y TypeScript. Consume la A
 | Nombre | Rol USM | Correo |
 |---|---|---|
 | Esteban Galdames | 202329804-2 | egaldames@usm.cl |
-| Fernando Neira | FEÑAA FALTA TU ROOOL | fneirab@usm.cl |
+| Fernando Neira | 202329829-8 | fneirab@usm.cl |
 
 ## Tecnologías
 
