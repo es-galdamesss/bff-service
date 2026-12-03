@@ -91,6 +91,7 @@ Respuesta degradada:
 
 - `fallback: false`: la API externa respondió correctamente. `data` puede venir vacío si no hay sismos.
 - `fallback: true`: hubo error de red, timeout, respuesta 5xx o un formato inesperado.
+- Los elementos inválidos de la respuesta externa se descartan; si no queda ninguno, se activa el fallback.
 - El servicio usa un timeout de 5 segundos y no lanza la excepción al controller.
 
 ## Transformaciones

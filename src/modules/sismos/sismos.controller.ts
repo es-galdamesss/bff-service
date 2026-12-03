@@ -1,5 +1,4 @@
 import { Controller, Get } from '@nestjs/common';
-import dayjs from 'dayjs';
 
 import { SismoClientDto } from './dto/sismo-client.dto.js';
 import { SismosMapper } from './mapper/sismos.mapper.js';
@@ -18,22 +17,7 @@ export class SismosController {
   async getSismos(): Promise<SismosResponse> {
     const resultado = await this.sismosService.getSismos();
     const mapper = new SismosMapper();
-    const data = [...resultado.data]
-      .sort((a, b) => {
-        const fechaA = a.Fecha ? dayjs(a.Fecha.replace(' ', 'T')) : null;
-        const fechaB = b.Fecha ? dayjs(b.Fecha.replace(' ', 'T')) : null;
-
-        if (!fechaA || !fechaA.isValid()) {
-          return 1;
-        }
-
-        if (!fechaB || !fechaB.isValid()) {
-          return -1;
-        }
-
-        return fechaB.valueOf() - fechaA.valueOf();
-      })
-      .map((sismo) => mapper.toSismo(sismo));
+    const data = mapper.toSismos(resultado.data);
 
     return { data, fallback: resultado.fallback };
   }

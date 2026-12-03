@@ -22,7 +22,17 @@ export class SismosService {
         return { data: [], fallback: true };
       }
 
-      return { data: respuesta.data, fallback: false };
+      const data = respuesta.data.filter(
+        (sismo) =>
+          sismo !== null &&
+          typeof sismo === 'object' &&
+          !Array.isArray(sismo),
+      );
+
+      return {
+        data,
+        fallback: respuesta.data.length > 0 && data.length === 0,
+      };
     } catch {
       return { data: [], fallback: true };
     }
